@@ -1,0 +1,436 @@
+/* Animator Adventure — pastel lavender / purple UI. Class names only from Gleam. */
+
+:root {
+  --bg-page: #f0e4fa;
+  --bg-soft: #e9ddf5;
+  --surface: #faf5ff;
+  --surface-elevated: #ffffff;
+  --lavender: #e4d0ff;
+  --lavender-mid: #d4bdf4;
+  --purple: #5b3a7a;
+  --purple-deep: #43275f;
+  --purple-muted: #7c5c9e;
+  --pink: #e879a8;
+  --pink-soft: #f9d5e8;
+  --border: #cdb8e8;
+  --border-strong: #b794e0;
+  --shadow: rgba(91, 58, 122, 0.12);
+  --text: #43275f;
+  --text-muted: #6b4f85;
+  --accent: #c026d3;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-ui: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg-page);
+}
+
+/* ── App shell ─────────────────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(165deg, var(--bg-page) 0%, #f8effc 45%, var(--pink-soft) 100%);
+}
+
+.site-header {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 14px 20px 12px;
+  background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 16px var(--shadow);
+}
+.site-title {
+  font-family: var(--font-ui);
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--purple);
+  text-align: center;
+}
+.site-subtitle {
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  width: 100%;
+}
+
+/* ── Code column ─────────────────────────────────────────────────────────── */
+
+.code-col {
+  width: 42%;
+  min-width: 300px;
+  max-width: 680px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+.app.code-hidden .code-col { display: none; }
+
+.drawing-picker {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+.drawing-select {
+  width: 100%;
+  padding: 8px 12px;
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  cursor: pointer;
+}
+.drawing-select:focus {
+  outline: 2px solid var(--pink);
+  outline-offset: 1px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lavender);
+  color: var(--purple);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 6px 10px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.icon-btn:hover {
+  background: var(--pink-soft);
+  border-color: var(--pink);
+}
+
+/* ── Code panel ──────────────────────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+.code-title {
+  font-family: var(--font-ui);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: var(--surface-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+.reference {
+  margin: 8px 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: var(--purple); }
+.reference-body {
+  padding: 6px 12px 12px;
+  border-top: 1px solid var(--border);
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 2px 0;
+}
+.reference-sig {
+  color: var(--purple);
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: var(--text-muted); font-size: 11px; }
+
+/* ── Animation area ──────────────────────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.canvas-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  padding: 8px;
+}
+
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 28px var(--shadow);
+}
+
+.draw-error {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  max-height: 40%;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #7f1d3a;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: rgba(255, 228, 236, 0.95);
+  border: 1px solid #f9a8c9;
+  border-radius: var(--radius-sm);
+}
+.app.code-hidden .draw-error { top: 48px; }
+
+.reveal-code {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+}
+
+/* ── Footer: customization + playback ──────────────────────────────────── */
+
+.canvas-footer {
+  flex-shrink: 0;
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--lavender) 120%);
+}
+
+.customization {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+.customization-title {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.customization-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  align-items: center;
+}
+
+.custom-field {
+  display: grid;
+  grid-template-columns: 5.85rem minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.custom-field-wide {
+  grid-column: 1 / -1;
+  grid-template-columns: 5.85rem minmax(0, 1fr);
+  max-width: 100%;
+}
+/* Sliders use .control (flex); let them span the row like Shape/Speed. */
+.custom-field-wide > .control {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+.custom-field-wide > .control .control-name {
+  width: 5.85rem;
+  flex-shrink: 0;
+}
+
+.custom-label {
+  justify-self: start;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.color-input,
+.palette-select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 4px 8px;
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  height: 32px;
+  justify-self: stretch;
+}
+.color-input {
+  padding: 2px 4px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.palette-select { cursor: pointer; }
+.color-input:focus,
+.palette-select:focus {
+  outline: 2px solid var(--pink);
+  outline-offset: 1px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.control-name {
+  width: 48px;
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.control input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  accent-color: var(--pink);
+  cursor: pointer;
+}
+.control-value {
+  width: 40px;
+  flex-shrink: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--purple);
+  font-weight: 600;
+}
+
+/* Legacy debug output (unused in current app). */
+.output {
+  align-self: stretch;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--purple);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
